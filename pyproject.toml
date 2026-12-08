@@ -9,7 +9,10 @@ requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.29.0",
     "mcp[cli]>=2.3.0",
+    "pgvector>=0.5.1",
+    "psycopg[binary]>=3.3.10",
     "pydantic-settings>=2.16.4",
+    "sentence-transformers>=6.3.0",
 ]
 
 [project.scripts]

@@ -3,6 +3,20 @@
 from typing import Literal
 
 from mcp.server.mcpserver import MCPServer
+from trading_journal_mcp.models import CreateTradeInput
+from trading_journal_mcp.notion_client import NotionClient
+from trading_journal_mcp.rag_store import RagStore
+
+notion = NotionClient()
+_rag: RagStore | None = None
+
+
+def _get_rag() -> RagStore:
+    global _rag
+    if _rag is None:
+        _rag = RagStore()
+        _rag.init_db()
+    return _rag
 
 mcp = MCPServer(
     name="Trading Journal MCP",
